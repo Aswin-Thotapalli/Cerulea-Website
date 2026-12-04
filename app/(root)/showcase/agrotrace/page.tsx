@@ -19,7 +19,7 @@ import { Button } from "@/components/animate-ui/components/buttons/button"
 import ChainFlowTabs, { type Flow } from "../_components/ChainFlowTabs"
 
 export const metadata: Metadata = {
-  title: "AgroTrace, Built on Cerulea",
+  title: "Cerulea AgroTrace, Built on Cerulea",
   description:
     "Blockchain traceability for Indian agricultural exports, mango and turmeric, built on Cerulea. From the farm to the foreign shore, every step on chain and verifiable from a single code.",
 }
@@ -60,13 +60,13 @@ export default function AgroTraceShowcasePage() {
             { label: "Built on Cerulea" },
             { label: "Agriculture & Food Tech" },
           ]}
-          headline1="AgroTrace"
-          description="**Prove where your harvest came from.** AgroTrace is blockchain traceability for Indian agricultural exports, mango and turmeric, that follows a consignment backward to the farm and forward to the buyer through every change of custody. Every event is recorded where and when it happens and anchored on a tamper-evident ledger, so origin and quality claims rest on evidence rather than paper. No external chain, no token, no gas."
+          headline1="Cerulea AgroTrace"
+          description="**Prove where your harvest came from.** Cerulea AgroTrace is blockchain traceability for Indian agricultural exports, mango and turmeric, that follows a consignment backward to the farm and forward to the buyer through every change of custody. Every event is recorded where and when it happens and anchored on a tamper-evident ledger, so origin and quality claims rest on evidence rather than paper. No external chain, no token, no gas."
           node={
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href={AGROTRACE_URL} target="_blank" rel="noopener noreferrer">
                 <Button variant="default">
-                  Visit AgroTrace
+                  Visit Cerulea AgroTrace
                   <ExternalLink />
                 </Button>
               </Link>
@@ -124,7 +124,7 @@ export default function AgroTraceShowcasePage() {
               Indian agricultural exports are worth billions a year, yet each
               break in the record carries a cost, and a single import alert abroad
               can place every later consignment under detention on arrival.
-              AgroTrace addresses each gap.
+              Cerulea AgroTrace addresses each gap.
             </p>
           </div>
 
@@ -215,7 +215,7 @@ export default function AgroTraceShowcasePage() {
           <div className="mx-auto max-w-3xl px-6 text-center">
             <Eyebrow variant="onDark">AgroChain</Eyebrow>
             <h2 className="ff-title text-3xl font-bold text-background md:text-[40px]">
-              The blockchain layer inside AgroTrace.
+              The blockchain layer inside Cerulea AgroTrace.
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-background/70 md:text-lg">
               AgroChain is an entirely internal, permissioned ledger with no
@@ -323,7 +323,7 @@ export default function AgroTraceShowcasePage() {
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 bg-card">
         <div className="pt-10">
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Why AgroTrace</Eyebrow>
+            <Eyebrow>Why Cerulea AgroTrace</Eyebrow>
             <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
               What it does for your business.
             </h2>
@@ -389,7 +389,7 @@ export default function AgroTraceShowcasePage() {
                   rel="noopener noreferrer"
                 >
                   <Button variant="default" className="w-full">
-                    Visit AgroTrace
+                    Visit Cerulea AgroTrace
                     <ExternalLink />
                   </Button>
                 </Link>

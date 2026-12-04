@@ -244,21 +244,21 @@ export const NAV_ITEMS: NavItem[] = [
       {
         items: [
           {
-            label: "AgroTrace", iconEl: Sprout,
+            label: "Cerulea AgroTrace", iconEl: Sprout,
             href: "/showcase/agrotrace",
             description:
               "End-to-end agricultural provenance for mango and turmeric exports, built and deployed on Cerulea.",
             icon: "A",
           },
           {
-            label: "AquaTrace", iconEl: Waves,
+            label: "Cerulea AquaTrace", iconEl: Waves,
             href: "/showcase/aquatrace",
             description:
               "End-to-end seafood provenance for farmed and wild exports, built and deployed on Cerulea.",
             icon: "A",
           },
           {
-            label: "GridTrace", iconEl: Bolt,
+            label: "Cerulea GridTrace", iconEl: Bolt,
             href: "/showcase/gridtrace",
             description:
               "Incoming material inspection for power utility stores, from supplier to SAP stock, built and deployed on Cerulea.",

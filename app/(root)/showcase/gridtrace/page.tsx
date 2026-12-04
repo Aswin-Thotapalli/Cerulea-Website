@@ -18,7 +18,7 @@ import SectionHeader from "@/components/SectionHeader"
 import { Button } from "@/components/animate-ui/components/buttons/button"
 
 export const metadata: Metadata = {
-  title: "GridTrace, Built on Cerulea",
+  title: "Cerulea GridTrace, Built on Cerulea",
   description:
     "Cerulea GridTrace is incoming material inspection for the stores of power utilities, built on Cerulea. From the supplier to SAP stock in eight steps, every picture, reading and document sealed on the GridTrace Blockchain.",
 }
@@ -57,13 +57,13 @@ export default function GridTraceShowcasePage() {
       <section className="bg-card">
         <SectionHeader
           segments={[{ label: "Built on Cerulea" }, { label: "Power Utilities" }]}
-          headline1="GridTrace"
+          headline1="Cerulea GridTrace"
           description="**Prove what the store received.** Cerulea GridTrace is incoming material inspection for the stores of power utilities. It takes each delivery from the supplier to SAP stock in eight steps. IoT devices capture the pictures and the readings, Cerulea Intelligence checks each picture against the technical specification, and the GridTrace Blockchain seals every picture, reading and document. A smart contract decides, and two officers sign."
           node={
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href={GRIDTRACE_URL} target="_blank" rel="noopener noreferrer">
                 <Button variant="default">
-                  Visit GridTrace
+                  Visit Cerulea GridTrace
                   <ExternalLink />
                 </Button>
               </Link>
@@ -330,7 +330,7 @@ export default function GridTraceShowcasePage() {
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 bg-card">
         <div className="pt-10">
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Why GridTrace</Eyebrow>
+            <Eyebrow>Why Cerulea GridTrace</Eyebrow>
             <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
               What Cerulea GridTrace does for a utility.
             </h2>
@@ -389,7 +389,7 @@ export default function GridTraceShowcasePage() {
               <div className="flex flex-col gap-3 md:pt-2">
                 <Link href={GRIDTRACE_URL} target="_blank" rel="noopener noreferrer">
                   <Button variant="default" className="w-full">
-                    Visit GridTrace
+                    Visit Cerulea GridTrace
                     <ExternalLink />
                   </Button>
                 </Link>

@@ -19,7 +19,7 @@ import { Button } from "@/components/animate-ui/components/buttons/button"
 import ChainFlowTabs, { type Flow } from "../_components/ChainFlowTabs"
 
 export const metadata: Metadata = {
-  title: "AquaTrace, Built on Cerulea",
+  title: "Cerulea AquaTrace, Built on Cerulea",
   description:
     "Blockchain traceability for Indian seafood exports, farmed aquaculture and wild capture, built on Cerulea. From the broodstock or the catch to the retail shelf, every step on chain and verifiable from a single code.",
 }
@@ -61,13 +61,13 @@ export default function AquaTraceShowcasePage() {
             { label: "Built on Cerulea" },
             { label: "Seafood & Marine Exports" },
           ]}
-          headline1="AquaTrace"
-          description="**Prove where your seafood came from.** AquaTrace is blockchain traceability for Indian seafood exports, farmed aquaculture and wild capture, that follows a product backward to its origin and forward to its buyer through every change of custody. Every event is recorded where and when it happens and anchored on a tamper-evident ledger, so origin claims rest on evidence rather than paper. No external chain, no token, no gas."
+          headline1="Cerulea AquaTrace"
+          description="**Prove where your seafood came from.** Cerulea AquaTrace is blockchain traceability for Indian seafood exports, farmed aquaculture and wild capture, that follows a product backward to its origin and forward to its buyer through every change of custody. Every event is recorded where and when it happens and anchored on a tamper-evident ledger, so origin claims rest on evidence rather than paper. No external chain, no token, no gas."
           node={
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href={AQUATRACE_URL} target="_blank" rel="noopener noreferrer">
                 <Button variant="default">
-                  Visit AquaTrace
+                  Visit Cerulea AquaTrace
                   <ExternalLink />
                 </Button>
               </Link>
@@ -125,7 +125,7 @@ export default function AquaTraceShowcasePage() {
               Indian marine product exports are worth several billion dollars a
               year, yet each break in the record carries a cost, and a single
               import alert abroad can place every later consignment under detention
-              on arrival. AquaTrace addresses each gap.
+              on arrival. Cerulea AquaTrace addresses each gap.
             </p>
           </div>
 
@@ -214,10 +214,10 @@ export default function AquaTraceShowcasePage() {
           <div className="mx-auto max-w-3xl px-6 text-center">
             <Eyebrow variant="onDark">Permissioned Ledger</Eyebrow>
             <h2 className="ff-title text-3xl font-bold text-background md:text-[40px]">
-              The blockchain layer inside AquaTrace.
+              The blockchain layer inside Cerulea AquaTrace.
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-background/70 md:text-lg">
-              AquaTrace runs on an internal, permissioned ledger designed for a
+              Cerulea AquaTrace runs on an internal, permissioned ledger designed for a
               supply chain rather than a public cryptocurrency, with no external
               chain, no token and no gas. Every event produces a transaction,
               hashed with SHA-256 and signed with the acting party&apos;s ed25519
@@ -323,7 +323,7 @@ export default function AquaTraceShowcasePage() {
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 bg-card">
         <div className="pt-10">
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Why AquaTrace</Eyebrow>
+            <Eyebrow>Why Cerulea AquaTrace</Eyebrow>
             <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
               What it does for your business.
             </h2>
@@ -388,7 +388,7 @@ export default function AquaTraceShowcasePage() {
                   rel="noopener noreferrer"
                 >
                   <Button variant="default" className="w-full">
-                    Visit AquaTrace
+                    Visit Cerulea AquaTrace
                     <ExternalLink />
                   </Button>
                 </Link>
