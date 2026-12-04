@@ -217,9 +217,13 @@ export default function GridTraceShowcasePage() {
           <p className="mx-auto mt-2 max-w-xl text-center text-sm text-muted-foreground">
             Tap any screen to open it full size and step through the flow.
           </p>
-          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:overflow-visible sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
             {[1, 2, 3, 4, 5, 6, 7].map((i) => (
-              <PhoneShot key={i} index={i} />
+              <PhoneShot
+                key={i}
+                index={i}
+                className="w-[64%] shrink-0 snap-center sm:w-auto sm:shrink"
+              />
             ))}
           </div>
         </div>

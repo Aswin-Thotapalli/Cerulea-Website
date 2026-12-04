@@ -387,7 +387,7 @@ export default function AquaTraceShowcasePage() {
           <p className="mt-14 text-center font-mono text-[11px] font-bold tracking-widest text-muted-foreground uppercase">
             Installable PWA, in the field
           </p>
-          <div className="mx-auto mt-6 flex max-w-md flex-wrap items-start justify-center gap-8">
+          <div className="mx-auto mt-6 grid max-w-[380px] grid-cols-2 gap-5">
             <PlainShot index={11} />
             <PlainShot index={12} />
           </div>

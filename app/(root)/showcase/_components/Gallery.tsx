@@ -277,7 +277,7 @@ export function PlainShot({
 }) {
   const { shot, open } = useShot(index)
   return (
-    <figure className={`flex w-[160px] flex-col items-center ${className}`}>
+    <figure className={`flex flex-col items-center ${className}`}>
       <button
         type="button"
         onClick={open}

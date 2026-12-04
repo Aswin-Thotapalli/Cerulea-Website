@@ -211,9 +211,14 @@ body {
   }
 }
 
-/* Justify body paragraph text site-wide (both sides). Elements with an explicit
-   text-left / text-center utility keep their alignment via class specificity. */
-p {
-  text-align: justify;
-  text-justify: inter-word;
+/* Justify body paragraph text from tablet up (both sides). On narrow mobile
+   widths justified text creates ugly word-gap "rivers" and overrides the
+   centering of section subtitles, so paragraphs there keep their natural /
+   inherited alignment. Elements with an explicit text-left / text-center
+   utility keep their alignment via class specificity. */
+@media (min-width: 768px) {
+  p {
+    text-align: justify;
+    text-justify: inter-word;
+  }
 }
