@@ -17,6 +17,12 @@ import {
 import SectionHeader from "@/components/SectionHeader"
 import { Button } from "@/components/animate-ui/components/buttons/button"
 import ChainFlowTabs, { type Flow } from "../_components/ChainFlowTabs"
+import { BrowserFrame } from "../_components/DeviceFrames"
+import agroDashboard from "@/assets/showcase/agrotrace/01-dashboard.webp"
+import agroLotDetail from "@/assets/showcase/agrotrace/02-lot-detail.webp"
+import agroShipment from "@/assets/showcase/agrotrace/03-shipment-detail.webp"
+import agroVerifyDoc from "@/assets/showcase/agrotrace/05-verify-document.webp"
+import agroVerifyLot from "@/assets/showcase/agrotrace/06-verify-lot.webp"
 
 export const metadata: Metadata = {
   title: "Cerulea AgroTrace, Built on Cerulea",
@@ -77,6 +83,15 @@ export default function AgroTraceShowcasePage() {
             </div>
           }
         />
+        <div className="mx-auto max-w-5xl px-6 pb-10">
+          <BrowserFrame
+            src={agroDashboard}
+            alt="Cerulea AgroTrace exporter dashboard"
+            url="agrotrace.cerulea.io"
+            caption="Exporter dashboard, live consignments and compliance at a glance"
+            priority
+          />
+        </div>
       </section>
 
       {/* 2. AT A GLANCE */}
@@ -202,6 +217,46 @@ export default function AgroTraceShowcasePage() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      {/* 5b. PRODUCT TOUR */}
+      <section data-aos="fade-up" data-aos-duration="600" className="mt-10 pt-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow variant="accent">See It In Action</Eyebrow>
+          <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
+            Inside Cerulea AgroTrace.
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            Real screens from the live platform, from the exporter&apos;s
+            workspace to the public verification page any buyer can open.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
+          <BrowserFrame
+            src={agroLotDetail}
+            alt="Cerulea AgroTrace harvest batch detail"
+            url="agrotrace.cerulea.io"
+            caption="Harvest batch detail, every event on chain"
+          />
+          <BrowserFrame
+            src={agroShipment}
+            alt="Cerulea AgroTrace consignment detail"
+            url="agrotrace.cerulea.io"
+            caption="Consignment detail, custody and quality in one view"
+          />
+          <BrowserFrame
+            src={agroVerifyDoc}
+            alt="Cerulea AgroTrace public document verification"
+            url="agrotrace.cerulea.io/verify"
+            caption="Public verification, certificates checked against the ledger"
+          />
+          <BrowserFrame
+            src={agroVerifyLot}
+            alt="Cerulea AgroTrace public consignment verification"
+            url="agrotrace.cerulea.io/verify"
+            caption="Public verification, the full farm-to-shore journey"
+          />
         </div>
       </section>
 

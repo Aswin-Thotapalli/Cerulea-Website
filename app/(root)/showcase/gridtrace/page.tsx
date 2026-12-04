@@ -16,6 +16,27 @@ import {
 } from "lucide-react"
 import SectionHeader from "@/components/SectionHeader"
 import { Button } from "@/components/animate-ui/components/buttons/button"
+import { BrowserFrame, PhoneFrame } from "../_components/DeviceFrames"
+import gridChecks from "@/assets/showcase/gridtrace/desktop-01-checks.webp"
+import gridAnalytics from "@/assets/showcase/gridtrace/desktop-02-analytics.webp"
+import gridSap from "@/assets/showcase/gridtrace/desktop-03-sap.webp"
+import gridPhoneHome from "@/assets/showcase/gridtrace/phone-01-home.webp"
+import gridPhoneScan from "@/assets/showcase/gridtrace/phone-02-scan.webp"
+import gridPhonePhoto from "@/assets/showcase/gridtrace/phone-03-photo.webp"
+import gridPhoneMeasure from "@/assets/showcase/gridtrace/phone-04-measure.webp"
+import gridPhoneAi from "@/assets/showcase/gridtrace/phone-05-ai.webp"
+import gridPhoneDecision from "@/assets/showcase/gridtrace/phone-06-decision.webp"
+import gridPhoneChain from "@/assets/showcase/gridtrace/phone-07-chain.webp"
+
+const PHONE_SHOTS = [
+  { src: gridPhoneHome, alt: "Cerulea GridTrace phone app home", cap: "Home, the day's deliveries" },
+  { src: gridPhoneScan, alt: "Cerulea GridTrace scan challan QR", cap: "Scan the challan QR" },
+  { src: gridPhonePhoto, alt: "Cerulea GridTrace photograph the item", cap: "Photograph each item" },
+  { src: gridPhoneMeasure, alt: "Cerulea GridTrace item on the measuring sheet", cap: "On the measuring sheet" },
+  { src: gridPhoneAi, alt: "Cerulea GridTrace AI defect finding", cap: "Cerulea Intelligence finds a defect" },
+  { src: gridPhoneDecision, alt: "Cerulea GridTrace signed decision", cap: "Decision, signed on chain" },
+  { src: gridPhoneChain, alt: "Cerulea GridTrace blockchain record", cap: "The blockchain record" },
+]
 
 export const metadata: Metadata = {
   title: "Cerulea GridTrace, Built on Cerulea",
@@ -74,6 +95,15 @@ export default function GridTraceShowcasePage() {
             </div>
           }
         />
+        <div className="mx-auto max-w-5xl px-6 pb-10">
+          <BrowserFrame
+            src={gridChecks}
+            alt="Cerulea GridTrace desktop app, delivery checks and pictures"
+            url="gridtrace.cerulea.io"
+            caption="The supervisor's desktop app, every check and picture on one record"
+            priority
+          />
+        </div>
       </section>
 
       {/* 2. AT A GLANCE */}
@@ -210,6 +240,53 @@ export default function GridTraceShowcasePage() {
                 </div>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5b. PRODUCT TOUR */}
+      <section data-aos="fade-up" data-aos-duration="600" className="mt-10 pt-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow variant="accent">See It In Action</Eyebrow>
+          <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
+            Inside Cerulea GridTrace.
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            The phone app runs the inspection on the store floor. The desktop app
+            gives supervisors and auditors the full record.
+          </p>
+        </div>
+
+        {/* Phone app */}
+        <div className="mx-auto mt-12 max-w-6xl px-6">
+          <p className="text-center font-mono text-[11px] font-bold tracking-widest text-chart-1 uppercase">
+            The phone app, at the gate
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+            {PHONE_SHOTS.map((p) => (
+              <PhoneFrame key={p.cap} src={p.src} alt={p.alt} caption={p.cap} />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop app */}
+        <div className="mx-auto mt-16 max-w-6xl px-6">
+          <p className="text-center font-mono text-[11px] font-bold tracking-widest text-chart-1 uppercase">
+            The desktop app, for supervisors
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <BrowserFrame
+              src={gridAnalytics}
+              alt="Cerulea GridTrace desktop analytics"
+              url="gridtrace.cerulea.io"
+              caption="Analytics, defects and suppliers over time"
+            />
+            <BrowserFrame
+              src={gridSap}
+              alt="Cerulea GridTrace SAP documents"
+              url="gridtrace.cerulea.io"
+              caption="SAP result and Form 13 from the same data"
+            />
           </div>
         </div>
       </section>
@@ -519,7 +596,7 @@ const FEATURES: { icon: LucideIcon; title: string; desc: string }[] = [
   {
     icon: Boxes,
     title: "SAP Result, Form 13 & Rejection Registry",
-    desc: "GridTrace sends the result to SAP, and Form 13 prints from the same data, so the store types the result once. The rejection registry shows every rejection to every store.",
+    desc: "Cerulea GridTrace sends the result to SAP, and Form 13 prints from the same data, so the store types the result once. The rejection registry shows every rejection to every store.",
   },
 ]
 
