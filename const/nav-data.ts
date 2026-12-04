@@ -13,6 +13,7 @@ import {
   MdStorefront as Store,
   MdEco as Sprout,
   MdWaves as Waves,
+  MdBolt as Bolt,
   MdMenuBook as BookOpen,
   MdNewspaper as Newspaper,
   MdInfo as Info,
@@ -255,6 +256,13 @@ export const NAV_ITEMS: NavItem[] = [
             description:
               "A live showcase: end-to-end seafood provenance for farmed and wild exports, built and deployed on Cerulea.",
             icon: "A",
+          },
+          {
+            label: "GridTrace", iconEl: Bolt,
+            href: "/showcase/gridtrace",
+            description:
+              "A live showcase: incoming material inspection for power utility stores, from supplier to SAP stock, built and deployed on Cerulea.",
+            icon: "G",
           },
           {
             label: "Many more under development",
