@@ -14,18 +14,23 @@ import {
   ArrowRight,
   type LucideIcon,
 } from "lucide-react"
-import Image from "next/image"
 import SectionHeader from "@/components/SectionHeader"
 import { Button } from "@/components/animate-ui/components/buttons/button"
 import ChainFlowTabs, { type Flow } from "../_components/ChainFlowTabs"
-import { BrowserFrame } from "../_components/DeviceFrames"
-import aquaExporter from "@/assets/showcase/aquatrace/01-dashboard-exporter.webp"
-import aquaFarmer from "@/assets/showcase/aquatrace/02-dashboard-farmer.webp"
-import aquaPlant from "@/assets/showcase/aquatrace/03-dashboard-plant.webp"
-import aquaAuctioneer from "@/assets/showcase/aquatrace/04-dashboard-auctioneer.webp"
-import aquaVerify from "@/assets/showcase/aquatrace/05-verify-search.webp"
-import aquaMobileDash from "@/assets/showcase/aquatrace/07-mobile-dashboard.webp"
-import aquaMobileVerify from "@/assets/showcase/aquatrace/08-mobile-verify.webp"
+import { Gallery, BrowserShot, PlainShot, type Shot } from "../_components/Gallery"
+import aquaExporter from "@/assets/showcase/aquatrace/dashboard-exporter.webp"
+import aquaFarmer from "@/assets/showcase/aquatrace/dashboard-farmer.webp"
+import aquaPlant from "@/assets/showcase/aquatrace/dashboard-plant.webp"
+import aquaSkipper from "@/assets/showcase/aquatrace/dashboard-skipper.webp"
+import aquaAuctioneer from "@/assets/showcase/aquatrace/dashboard-auctioneer.webp"
+import aquaRecordForm from "@/assets/showcase/aquatrace/record-form.webp"
+import aquaRecordsList from "@/assets/showcase/aquatrace/records-list.webp"
+import aquaVerifySearch from "@/assets/showcase/aquatrace/verify-search.webp"
+import aquaVerifyResult from "@/assets/showcase/aquatrace/verify-result.webp"
+import aquaExplorer from "@/assets/showcase/aquatrace/chain-explorer.webp"
+import aquaTimeline from "@/assets/showcase/aquatrace/record-timeline.webp"
+import aquaMobileDash from "@/assets/showcase/aquatrace/mobile-dashboard.webp"
+import aquaMobileVerify from "@/assets/showcase/aquatrace/mobile-verify.webp"
 
 export const metadata: Metadata = {
   title: "Cerulea AquaTrace, Built on Cerulea",
@@ -60,8 +65,25 @@ function Eyebrow({
 
 const AQUATRACE_URL = "https://aquatrace.cerulea.io"
 
+const SHOTS: Shot[] = [
+  { src: aquaExporter, alt: "Cerulea AquaTrace exporter dashboard", caption: "Exporter dashboard, shipments and documentation in one place", url: "aquatrace.cerulea.io" },
+  { src: aquaFarmer, alt: "Cerulea AquaTrace farmer dashboard", caption: "Farmer dashboard, pond to farm-gate sale", url: "aquatrace.cerulea.io" },
+  { src: aquaPlant, alt: "Cerulea AquaTrace processing plant dashboard", caption: "Processing plant, pre-processing to cold storage", url: "aquatrace.cerulea.io" },
+  { src: aquaSkipper, alt: "Cerulea AquaTrace skipper dashboard", caption: "Skipper dashboard, the wild-capture trip", url: "aquatrace.cerulea.io" },
+  { src: aquaAuctioneer, alt: "Cerulea AquaTrace auctioneer dashboard", caption: "Auction and first sale, the landing", url: "aquatrace.cerulea.io" },
+  { src: aquaRecordForm, alt: "Cerulea AquaTrace record form", caption: "Record an event, where and when it happens", url: "aquatrace.cerulea.io" },
+  { src: aquaRecordsList, alt: "Cerulea AquaTrace records list", caption: "Every record across the chain", url: "aquatrace.cerulea.io" },
+  { src: aquaVerifySearch, alt: "Cerulea AquaTrace public verification search", caption: "Public verification, scan or search any shipment", url: "aquatrace.cerulea.io/verify" },
+  { src: aquaVerifyResult, alt: "Cerulea AquaTrace public verification result", caption: "Verification result, scorecard and certificates", url: "aquatrace.cerulea.io/verify" },
+  { src: aquaExplorer, alt: "Cerulea AquaTrace chain explorer", caption: "Chain explorer, every block hash-linked", url: "aquatrace.cerulea.io/explorer" },
+  { src: aquaTimeline, alt: "Cerulea AquaTrace record timeline", caption: "Record timeline, origin to retail", url: "aquatrace.cerulea.io" },
+  { src: aquaMobileDash, alt: "Cerulea AquaTrace on a phone, dashboard", caption: "Record in the field", kind: "plain" },
+  { src: aquaMobileVerify, alt: "Cerulea AquaTrace on a phone, verification", caption: "Verify on a phone", kind: "plain" },
+]
+
 export default function AquaTraceShowcasePage() {
   return (
+    <Gallery shots={SHOTS}>
     <main>
       {/* 1. HERO */}
       <section className="bg-card">
@@ -88,13 +110,7 @@ export default function AquaTraceShowcasePage() {
           }
         />
         <div className="mx-auto max-w-5xl px-6 pb-10">
-          <BrowserFrame
-            src={aquaExporter}
-            alt="Cerulea AquaTrace exporter dashboard"
-            url="aquatrace.cerulea.io"
-            caption="Exporter dashboard, shipments and documentation in one place"
-            priority
-          />
+          <BrowserShot index={0} priority sizes="(max-width: 1024px) 100vw, 960px" />
         </div>
       </section>
 
@@ -189,6 +205,11 @@ export default function AquaTraceShowcasePage() {
           the fishing trip and repeats on-vessel processing and transhipment. From
           processing onward, the export, logistics and retail tail is shared.
         </p>
+
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
+          <BrowserShot index={9} sizes="(max-width: 768px) 100vw, 560px" />
+          <BrowserShot index={10} sizes="(max-width: 768px) 100vw, 560px" />
+        </div>
       </section>
 
       {/* 5. KEY FEATURES */}
@@ -222,69 +243,22 @@ export default function AquaTraceShowcasePage() {
         </div>
       </section>
 
-      {/* 5b. PRODUCT TOUR */}
+      {/* 5b. WORKSPACES */}
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 pt-10">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow variant="accent">See It In Action</Eyebrow>
           <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
-            Inside Cerulea AquaTrace.
+            A workspace for every actor.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Real screens from the live platform. Every party in the basket gets a
-            workspace scoped to their own work, and anyone can verify a shipment
-            without an account.
+            Real screens from the live platform. Click any screen to open it full
+            size and step through the rest.
           </p>
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
-          <BrowserFrame
-            src={aquaFarmer}
-            alt="Cerulea AquaTrace farmer dashboard"
-            url="aquatrace.cerulea.io"
-            caption="Farmer dashboard, pond to farm-gate sale"
-          />
-          <BrowserFrame
-            src={aquaPlant}
-            alt="Cerulea AquaTrace processing plant dashboard"
-            url="aquatrace.cerulea.io"
-            caption="Processing plant, pre-processing to cold storage"
-          />
-          <BrowserFrame
-            src={aquaAuctioneer}
-            alt="Cerulea AquaTrace auctioneer dashboard"
-            url="aquatrace.cerulea.io"
-            caption="Auction and first sale, the wild-capture landing"
-          />
-          <BrowserFrame
-            src={aquaVerify}
-            alt="Cerulea AquaTrace public verification search"
-            url="aquatrace.cerulea.io/verify"
-            caption="Public verification, scan or search any shipment"
-          />
-        </div>
-
-        <div className="mx-auto mt-12 max-w-6xl px-6">
-          <p className="text-center font-mono text-[11px] font-bold tracking-widest text-muted-foreground uppercase">
-            Installable PWA, in the field
-          </p>
-          <div className="mx-auto mt-6 flex max-w-md flex-wrap items-start justify-center gap-6">
-            {[
-              { src: aquaMobileDash, alt: "Cerulea AquaTrace on a phone, dashboard", cap: "Record in the field" },
-              { src: aquaMobileVerify, alt: "Cerulea AquaTrace on a phone, verification", cap: "Verify on a phone" },
-            ].map((m) => (
-              <figure key={m.cap} className="flex w-[160px] flex-col items-center">
-                <Image
-                  src={m.src}
-                  alt={m.alt}
-                  placeholder="blur"
-                  sizes="160px"
-                  className="h-auto w-full rounded-2xl border border-border shadow-[0_12px_36px_rgba(12,30,69,0.12)]"
-                />
-                <figcaption className="mt-3 text-center text-sm font-medium text-muted-foreground">
-                  {m.cap}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-x-6 gap-y-8 px-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <BrowserShot key={i} index={i} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" />
+          ))}
         </div>
       </section>
 
@@ -403,6 +377,23 @@ export default function AquaTraceShowcasePage() {
         </div>
       </section>
 
+      {/* 7b. VERIFICATION & MOBILE */}
+      <section data-aos="fade-up" data-aos-duration="600" className="bg-card">
+        <div className="mx-auto max-w-6xl px-6 pb-20">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <BrowserShot index={7} sizes="(max-width: 768px) 100vw, 560px" />
+            <BrowserShot index={8} sizes="(max-width: 768px) 100vw, 560px" />
+          </div>
+          <p className="mt-14 text-center font-mono text-[11px] font-bold tracking-widest text-muted-foreground uppercase">
+            Installable PWA, in the field
+          </p>
+          <div className="mx-auto mt-6 flex max-w-md flex-wrap items-start justify-center gap-8">
+            <PlainShot index={11} />
+            <PlainShot index={12} />
+          </div>
+        </div>
+      </section>
+
       {/* 8. WHY AQUATRACE */}
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 bg-card">
         <div className="pt-10">
@@ -485,6 +476,7 @@ export default function AquaTraceShowcasePage() {
         </div>
       </section>
     </main>
+    </Gallery>
   )
 }
 

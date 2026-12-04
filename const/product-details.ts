@@ -291,7 +291,7 @@ export const products: Product[] = [
         description:
           "One architecture, completely different operational environments. Define where your logic lives with a single click.",
         detail:
-          "Deploy to the Cerulea Public L1, secured by the proprietary Dynamic Consensus Framework (DCF), a high-throughput synthesis of aPoS and Proof of Identity (PoI). Or spin up completely isolated, standalone private sovereign chains where you retain absolute control over hosting and node participation, while Cerulea maintains seamless telemetry hooks for enterprise monitoring.",
+          "Deploy to the Cerulea Public L1, secured by the proprietary Dynamic Consensus Framework (DCF), a high-throughput synthesis of aPoS and Proof of Inference (PoI). Or spin up completely isolated, standalone private sovereign chains where you retain absolute control over hosting and node participation, while Cerulea maintains seamless telemetry hooks for enterprise monitoring.",
         visual: {
           type: "list",
           title: "Deployment Targets",
@@ -299,7 +299,7 @@ export const products: Product[] = [
             {
               label: "Target: Cerulea Public L1",
               sublabel:
-                "Shared network, secured by the Dynamic Consensus Framework (DCF). A high-throughput synthesis of aPoS and Proof of Identity (PoI).",
+                "Shared network, secured by the Dynamic Consensus Framework (DCF). A high-throughput synthesis of aPoS and Proof of Inference (PoI).",
               value: "Public L1",
               status: "info",
             },
@@ -707,11 +707,11 @@ export const products: Product[] = [
       },
       {
         icon: Cpu,
-        title: "Decentralized Proof of Identity.",
+        title: "Decentralized Proof of Inference.",
         description:
           "Secured by the public, protected by cryptography. No corporate gatekeeping required.",
         detail:
-          "The Cerulea Public L1 is secured by our proprietary Dynamic Consensus Framework (DCF). This mechanism unites Active Proof of Stake (aPoS) with a decentralized Proof of Identity (PoI) protocol. Anyone in the public can establish a cryptographic reputation and run a validator node. By weighting consensus against both active stake and verified on-chain identity, Cerulea effectively neutralizes Sybil attacks without requiring centralized KYC.",
+          "The Cerulea Public L1 is secured by our proprietary Dynamic Consensus Framework (DCF). This mechanism unites Adaptive Proof of Stake (aPoS) with a decentralized Proof of Inference (PoI) protocol. Anyone in the public can establish a cryptographic reputation and run a validator node. By weighting consensus against both adaptive stake and verified on-chain inference, Cerulea effectively neutralizes Sybil attacks without requiring centralized KYC.",
         visual: {
           type: "metric",
           title: "DCF Validation Matrix: Block #14892041",
@@ -730,7 +730,7 @@ export const products: Product[] = [
               tone: "default",
             },
             {
-              text: "[AUTH] Decentralized Identity signatures verified (PoI).",
+              text: "[AUTH] Decentralized Inference signatures verified (PoI).",
               tone: "key",
             },
             {

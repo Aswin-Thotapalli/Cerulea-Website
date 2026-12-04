@@ -17,27 +17,17 @@ import {
 import SectionHeader from "@/components/SectionHeader"
 import { Button } from "@/components/animate-ui/components/buttons/button"
 import ChainFlowTabs, { type Flow } from "../_components/ChainFlowTabs"
-import { BrowserFrame } from "../_components/DeviceFrames"
-import pramaanHome from "@/assets/showcase/pramaan/01-home.webp"
-import pramaanGateway from "@/assets/showcase/pramaan/02-gateway-console.webp"
-import pramaanVerdict from "@/assets/showcase/pramaan/03-bid-verdict.webp"
-import pramaanRegistry from "@/assets/showcase/pramaan/04-registry-checks.webp"
-import pramaanPreference from "@/assets/showcase/pramaan/05-purchase-preference.webp"
-import pramaanDpiit from "@/assets/showcase/pramaan/06-dpiit-national.webp"
-import pramaanVigilance from "@/assets/showcase/pramaan/07-vigilance.webp"
-import pramaanAudit from "@/assets/showcase/pramaan/08-audit-explorer.webp"
-import pramaanVerify from "@/assets/showcase/pramaan/09-verify-record.webp"
-
-const PRAMAAN_SHOTS = [
-  { src: pramaanGateway, alt: "Cerulea PRAMAAN Gateway Console", cap: "Gateway Console, the GeM trigger points" },
-  { src: pramaanVerdict, alt: "Cerulea PRAMAAN bid verdict card", cap: "Bid verdict, Green, Yellow or Red" },
-  { src: pramaanRegistry, alt: "Cerulea PRAMAAN registry corroboration", cap: "Registry corroboration, eight checks" },
-  { src: pramaanPreference, alt: "Cerulea PRAMAAN purchase preference engine", cap: "Purchase preference, computed the same way every time" },
-  { src: pramaanDpiit, alt: "Cerulea PRAMAAN DPIIT national view", cap: "DPIIT national view, across 21 ministries" },
-  { src: pramaanVigilance, alt: "Cerulea PRAMAAN vigilance register", cap: "Vigilance register, every flag on the record" },
-  { src: pramaanAudit, alt: "Cerulea PRAMAAN audit explorer", cap: "Audit explorer, block by block" },
-  { src: pramaanVerify, alt: "Cerulea PRAMAAN public verification", cap: "Public verification, no account required" },
-]
+import { Gallery, BrowserShot, type Shot } from "../_components/Gallery"
+import pramaanHome from "@/assets/showcase/pramaan/home.webp"
+import pramaanGateway from "@/assets/showcase/pramaan/gateway-console.webp"
+import pramaanVerdict from "@/assets/showcase/pramaan/bid-verdict.webp"
+import pramaanRegistry from "@/assets/showcase/pramaan/registry-checks.webp"
+import pramaanPreference from "@/assets/showcase/pramaan/purchase-preference.webp"
+import pramaanDpiit from "@/assets/showcase/pramaan/dpiit-national.webp"
+import pramaanVigilance from "@/assets/showcase/pramaan/vigilance.webp"
+import pramaanAnalytics from "@/assets/showcase/pramaan/compliance-analytics.webp"
+import pramaanAudit from "@/assets/showcase/pramaan/audit-explorer.webp"
+import pramaanVerify from "@/assets/showcase/pramaan/verify-record.webp"
 
 export const metadata: Metadata = {
   title: "Cerulea PRAMAAN, Built on Cerulea",
@@ -72,8 +62,22 @@ function Eyebrow({
 
 const PRAMAAN_URL = "https://pramaan.cerulea.io"
 
+const SHOTS: Shot[] = [
+  { src: pramaanHome, alt: "Cerulea PRAMAAN home", caption: "The compliance trust layer behind the Government e-Marketplace", url: "pramaan.cerulea.io" },
+  { src: pramaanGateway, alt: "Cerulea PRAMAAN Gateway Console", caption: "Gateway Console, the GeM trigger points", url: "pramaan.cerulea.io" },
+  { src: pramaanVerdict, alt: "Cerulea PRAMAAN bid verdict card", caption: "Bid verdict, Green, Yellow or Red", url: "pramaan.cerulea.io" },
+  { src: pramaanRegistry, alt: "Cerulea PRAMAAN registry corroboration", caption: "Registry corroboration, eight checks", url: "pramaan.cerulea.io" },
+  { src: pramaanPreference, alt: "Cerulea PRAMAAN purchase preference engine", caption: "Purchase preference, computed the same way every time", url: "pramaan.cerulea.io" },
+  { src: pramaanDpiit, alt: "Cerulea PRAMAAN DPIIT national view", caption: "DPIIT national view, across 21 ministries", url: "pramaan.cerulea.io" },
+  { src: pramaanVigilance, alt: "Cerulea PRAMAAN vigilance register", caption: "Vigilance register, every flag on the record", url: "pramaan.cerulea.io" },
+  { src: pramaanAnalytics, alt: "Cerulea PRAMAAN compliance analytics", caption: "Compliance analytics across tenders", url: "pramaan.cerulea.io" },
+  { src: pramaanAudit, alt: "Cerulea PRAMAAN audit explorer", caption: "Audit explorer, block by block", url: "pramaan.cerulea.io" },
+  { src: pramaanVerify, alt: "Cerulea PRAMAAN public verification", caption: "Public verification, no account required", url: "pramaan.cerulea.io/verify" },
+]
+
 export default function PramaanShowcasePage() {
   return (
+    <Gallery shots={SHOTS}>
     <main>
       {/* 1. HERO */}
       <section className="bg-card">
@@ -100,13 +104,7 @@ export default function PramaanShowcasePage() {
           }
         />
         <div className="mx-auto max-w-5xl px-6 pb-10">
-          <BrowserFrame
-            src={pramaanHome}
-            alt="Cerulea PRAMAAN home"
-            url="pramaan.cerulea.io"
-            caption="The compliance trust layer behind the Government e-Marketplace"
-            priority
-          />
+          <BrowserShot index={0} priority sizes="(max-width: 1024px) 100vw, 960px" />
         </div>
       </section>
 
@@ -205,6 +203,11 @@ export default function PramaanShowcasePage() {
           auditor takes effect on the next bid on the tender of any ministry, and
           never rewrites a record already on the chain.
         </p>
+
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
+          <BrowserShot index={1} sizes="(max-width: 768px) 100vw, 560px" />
+          <BrowserShot index={2} sizes="(max-width: 768px) 100vw, 560px" />
+        </div>
       </section>
 
       {/* 5. KEY FEATURES */}
@@ -238,27 +241,21 @@ export default function PramaanShowcasePage() {
         </div>
       </section>
 
-      {/* 5b. PRODUCT TOUR */}
+      {/* 5b. CONSOLES */}
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 pt-10">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow variant="accent">See It In Action</Eyebrow>
           <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
-            Inside Cerulea PRAMAAN.
+            A console for every actor.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Real screens from the live platform, from the GeM gateway and the bid
-            verdict to the national rollup and the public verification page.
+            Real screens from the live platform. Click any screen to open it full
+            size and step through the rest.
           </p>
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
-          {PRAMAAN_SHOTS.map((s) => (
-            <BrowserFrame
-              key={s.cap}
-              src={s.src}
-              alt={s.alt}
-              url="pramaan.cerulea.io"
-              caption={s.cap}
-            />
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-x-6 gap-y-8 px-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[3, 4, 5, 6, 7, 8].map((i) => (
+            <BrowserShot key={i} index={i} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" />
           ))}
         </div>
       </section>
@@ -378,6 +375,13 @@ export default function PramaanShowcasePage() {
         </div>
       </section>
 
+      {/* 7b. VERIFICATION SHOT */}
+      <section data-aos="fade-up" data-aos-duration="600" className="bg-card">
+        <div className="mx-auto max-w-4xl px-6 pb-20">
+          <BrowserShot index={9} sizes="(max-width: 1024px) 100vw, 820px" />
+        </div>
+      </section>
+
       {/* 8. WHY PRAMAAN */}
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 bg-card">
         <div className="pt-10">
@@ -458,6 +462,7 @@ export default function PramaanShowcasePage() {
         </div>
       </section>
     </main>
+    </Gallery>
   )
 }
 

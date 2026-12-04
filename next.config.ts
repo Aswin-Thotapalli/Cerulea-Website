@@ -1,6 +1,11 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  images: {
+    // Allow high-quality optimization for the product screenshots so fine UI
+    // text stays crisp (Next's default is a single quality of 75).
+    qualities: [75, 90],
+  },
   turbopack: {
     rules: {
       "*.svg": {

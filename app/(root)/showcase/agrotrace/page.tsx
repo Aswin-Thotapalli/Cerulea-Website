@@ -17,12 +17,19 @@ import {
 import SectionHeader from "@/components/SectionHeader"
 import { Button } from "@/components/animate-ui/components/buttons/button"
 import ChainFlowTabs, { type Flow } from "../_components/ChainFlowTabs"
-import { BrowserFrame } from "../_components/DeviceFrames"
-import agroDashboard from "@/assets/showcase/agrotrace/01-dashboard.webp"
-import agroLotDetail from "@/assets/showcase/agrotrace/02-lot-detail.webp"
-import agroShipment from "@/assets/showcase/agrotrace/03-shipment-detail.webp"
-import agroVerifyDoc from "@/assets/showcase/agrotrace/05-verify-document.webp"
-import agroVerifyLot from "@/assets/showcase/agrotrace/06-verify-lot.webp"
+import { Gallery, BrowserShot, type Shot } from "../_components/Gallery"
+import agroDashboard from "@/assets/showcase/agrotrace/dashboard.webp"
+import agroLots from "@/assets/showcase/agrotrace/lots.webp"
+import agroLotDetail from "@/assets/showcase/agrotrace/lot-detail.webp"
+import agroShipments from "@/assets/showcase/agrotrace/shipments.webp"
+import agroShipmentDetail from "@/assets/showcase/agrotrace/shipment-detail.webp"
+import agroCompliance from "@/assets/showcase/agrotrace/compliance.webp"
+import agroReports from "@/assets/showcase/agrotrace/reports.webp"
+import agroExplorer from "@/assets/showcase/agrotrace/explorer.webp"
+import agroVerifyDoc from "@/assets/showcase/agrotrace/verify-document.webp"
+import agroVerifyLot from "@/assets/showcase/agrotrace/verify-lot.webp"
+import agroChat from "@/assets/showcase/agrotrace/chat.webp"
+import agroTeam from "@/assets/showcase/agrotrace/team.webp"
 
 export const metadata: Metadata = {
   title: "Cerulea AgroTrace, Built on Cerulea",
@@ -56,8 +63,24 @@ function Eyebrow({
 
 const AGROTRACE_URL = "https://agrotrace.cerulea.io"
 
+const SHOTS: Shot[] = [
+  { src: agroDashboard, alt: "Cerulea AgroTrace exporter dashboard", caption: "Exporter dashboard, live consignments and compliance at a glance", url: "agrotrace.cerulea.io" },
+  { src: agroLots, alt: "Cerulea AgroTrace harvest batches", caption: "Harvest batches, the traceable origin unit", url: "agrotrace.cerulea.io" },
+  { src: agroLotDetail, alt: "Cerulea AgroTrace harvest batch detail", caption: "Harvest batch detail, every event on chain", url: "agrotrace.cerulea.io" },
+  { src: agroShipments, alt: "Cerulea AgroTrace export consignments", caption: "Export consignments, from certified batches", url: "agrotrace.cerulea.io" },
+  { src: agroShipmentDetail, alt: "Cerulea AgroTrace consignment detail", caption: "Consignment detail, custody and quality in one view", url: "agrotrace.cerulea.io" },
+  { src: agroCompliance, alt: "Cerulea AgroTrace compliance scorecard", caption: "Compliance scorecard, each check pass or fail", url: "agrotrace.cerulea.io" },
+  { src: agroReports, alt: "Cerulea AgroTrace reports", caption: "Reports, exportable across the chain", url: "agrotrace.cerulea.io" },
+  { src: agroExplorer, alt: "Cerulea AgroTrace chain explorer", caption: "Chain explorer, every block hash-linked to the one before it", url: "agrotrace.cerulea.io/explorer" },
+  { src: agroVerifyDoc, alt: "Cerulea AgroTrace public document verification", caption: "Public verification, certificates checked against the ledger", url: "agrotrace.cerulea.io/verify" },
+  { src: agroVerifyLot, alt: "Cerulea AgroTrace public consignment verification", caption: "Public verification, the full farm-to-shore journey", url: "agrotrace.cerulea.io/verify" },
+  { src: agroChat, alt: "Cerulea AgroTrace in-app messaging", caption: "In-app messaging across the chain", url: "agrotrace.cerulea.io" },
+  { src: agroTeam, alt: "Cerulea AgroTrace team and roles", caption: "Team and role management", url: "agrotrace.cerulea.io" },
+]
+
 export default function AgroTraceShowcasePage() {
   return (
+    <Gallery shots={SHOTS}>
     <main>
       {/* 1. HERO */}
       <section className="bg-card">
@@ -84,13 +107,7 @@ export default function AgroTraceShowcasePage() {
           }
         />
         <div className="mx-auto max-w-5xl px-6 pb-10">
-          <BrowserFrame
-            src={agroDashboard}
-            alt="Cerulea AgroTrace exporter dashboard"
-            url="agrotrace.cerulea.io"
-            caption="Exporter dashboard, live consignments and compliance at a glance"
-            priority
-          />
+          <BrowserShot index={0} priority sizes="(max-width: 1024px) 100vw, 960px" />
         </div>
       </section>
 
@@ -187,6 +204,10 @@ export default function AgroTraceShowcasePage() {
           clearance and APEDA certification. The downstream logistics tail is
           shared.
         </p>
+
+        <div className="mx-auto mt-12 max-w-4xl px-6">
+          <BrowserShot index={7} sizes="(max-width: 1024px) 100vw, 820px" />
+        </div>
       </section>
 
       {/* 5. KEY FEATURES */}
@@ -220,43 +241,22 @@ export default function AgroTraceShowcasePage() {
         </div>
       </section>
 
-      {/* 5b. PRODUCT TOUR */}
+      {/* 5b. WORKSPACES */}
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 pt-10">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow variant="accent">See It In Action</Eyebrow>
           <h2 className="ff-title text-3xl font-bold text-foreground md:text-[40px]">
-            Inside Cerulea AgroTrace.
+            A workspace for every actor.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            Real screens from the live platform, from the exporter&apos;s
-            workspace to the public verification page any buyer can open.
+            Real screens from the live platform. Click any screen to open it full
+            size and step through the rest.
           </p>
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 px-6 md:grid-cols-2">
-          <BrowserFrame
-            src={agroLotDetail}
-            alt="Cerulea AgroTrace harvest batch detail"
-            url="agrotrace.cerulea.io"
-            caption="Harvest batch detail, every event on chain"
-          />
-          <BrowserFrame
-            src={agroShipment}
-            alt="Cerulea AgroTrace consignment detail"
-            url="agrotrace.cerulea.io"
-            caption="Consignment detail, custody and quality in one view"
-          />
-          <BrowserFrame
-            src={agroVerifyDoc}
-            alt="Cerulea AgroTrace public document verification"
-            url="agrotrace.cerulea.io/verify"
-            caption="Public verification, certificates checked against the ledger"
-          />
-          <BrowserFrame
-            src={agroVerifyLot}
-            alt="Cerulea AgroTrace public consignment verification"
-            url="agrotrace.cerulea.io/verify"
-            caption="Public verification, the full farm-to-shore journey"
-          />
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-x-6 gap-y-8 px-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4, 5, 6, 10, 11].map((i) => (
+            <BrowserShot key={i} index={i} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" />
+          ))}
         </div>
       </section>
 
@@ -374,6 +374,14 @@ export default function AgroTraceShowcasePage() {
         </div>
       </section>
 
+      {/* 7b. VERIFICATION SHOTS */}
+      <section data-aos="fade-up" data-aos-duration="600" className="bg-card">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 pb-20 md:grid-cols-2">
+          <BrowserShot index={8} sizes="(max-width: 768px) 100vw, 560px" />
+          <BrowserShot index={9} sizes="(max-width: 768px) 100vw, 560px" />
+        </div>
+      </section>
+
       {/* 8. WHY AGROTRACE */}
       <section data-aos="fade-up" data-aos-duration="600" className="mt-10 bg-card">
         <div className="pt-10">
@@ -457,6 +465,7 @@ export default function AgroTraceShowcasePage() {
         </div>
       </section>
     </main>
+    </Gallery>
   )
 }
 
