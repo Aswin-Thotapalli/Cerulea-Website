@@ -247,21 +247,21 @@ export const NAV_ITEMS: NavItem[] = [
             label: "AgroTrace", iconEl: Sprout,
             href: "/showcase/agrotrace",
             description:
-              "A live showcase: end-to-end agricultural provenance for mango and turmeric exports, built and deployed on Cerulea.",
+              "End-to-end agricultural provenance for mango and turmeric exports, built and deployed on Cerulea.",
             icon: "A",
           },
           {
             label: "AquaTrace", iconEl: Waves,
             href: "/showcase/aquatrace",
             description:
-              "A live showcase: end-to-end seafood provenance for farmed and wild exports, built and deployed on Cerulea.",
+              "End-to-end seafood provenance for farmed and wild exports, built and deployed on Cerulea.",
             icon: "A",
           },
           {
             label: "GridTrace", iconEl: Bolt,
             href: "/showcase/gridtrace",
             description:
-              "A live showcase: incoming material inspection for power utility stores, from supplier to SAP stock, built and deployed on Cerulea.",
+              "Incoming material inspection for power utility stores, from supplier to SAP stock, built and deployed on Cerulea.",
             icon: "G",
           },
           {
