@@ -15,7 +15,7 @@ export type Flow = {
   stages: FlowStage[]
 }
 
-type Accent = "emerald" | "blue"
+type Accent = "emerald" | "blue" | "violet"
 
 const ACCENT: Record<
   Accent,
@@ -32,6 +32,12 @@ const ACCENT: Record<
     bar: "bg-chart-3",
     activeBtn: "bg-chart-3 text-background border-chart-3",
     ring: "border-chart-3/25 bg-chart-3/5",
+  },
+  violet: {
+    text: "text-extra-1",
+    bar: "bg-extra-1",
+    activeBtn: "bg-extra-1 text-background border-extra-1",
+    ring: "border-extra-1/25 bg-extra-1/5",
   },
 }
 

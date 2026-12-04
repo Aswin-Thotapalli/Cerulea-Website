@@ -265,6 +265,13 @@ export const NAV_ITEMS: NavItem[] = [
             icon: "G",
           },
           {
+            label: "Cerulea PRAMAAN", iconEl: ShieldCheck,
+            href: "/showcase/pramaan",
+            description:
+              "Make in India compliance for public procurement, from bid to award, built and deployed on Cerulea.",
+            icon: "P",
+          },
+          {
             label: "Many more under development",
             iconEl: MdMoreHoriz,
             href: "",
