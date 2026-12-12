@@ -23,10 +23,10 @@ const staticRoutes: MetadataRoute.Sitemap = [
   url("/product", 0.9, "weekly"),
   url("/industries", 0.9, "weekly"),
 
-  url("/showcase/agrotrace", 0.7),
-  url("/showcase/aquatrace", 0.7),
-  url("/showcase/gridtrace", 0.7),
-  url("/showcase/pramaan", 0.7),
+  url("/solutions/agrotrace", 0.7),
+  url("/solutions/aquatrace", 0.7),
+  url("/solutions/gridtrace", 0.7),
+  url("/solutions/pramaan", 0.7),
 
   // Company
   url("/company/about", 0.6),

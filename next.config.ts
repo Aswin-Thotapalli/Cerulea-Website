@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
       { source: "/legal", destination: "/company/legal", permanent: true },
       { source: "/legal/privacy", destination: "/company/legal?tab=privacy", permanent: true },
       { source: "/legal/terms", destination: "/company/legal?tab=terms", permanent: true },
+      // Legacy showcase URLs -> solutions (brochures were printed with /showcase/...).
+      // Keep these so distributed brochure links keep resolving.
+      { source: "/showcase/:slug", destination: "/solutions/:slug", permanent: true },
+      { source: "/showcase", destination: "/industries", permanent: true },
       // Solutions index sub-paths -> solutions landing
       { source: "/solutions", destination: "/industries", permanent: true },
       { source: "/solutions/industry/:slug", destination: "/industries/:slug", permanent: true },
