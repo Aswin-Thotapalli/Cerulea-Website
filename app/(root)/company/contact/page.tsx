@@ -4,6 +4,7 @@ import { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
+import Turnstile from "@/components/Turnstile"
 import {
   Mail,
   Clock,
@@ -24,6 +25,8 @@ const formSchema = z.object({
   workEmail: z.string().email("Enter a valid work email."),
   company: z.string().optional(),
   message: z.string().min(10, "Tell us a bit more about your project."),
+  // Honeypot: real users never see or fill this; bots do.
+  company_url: z.string().optional(),
 })
 
 type ContactFormValues = z.infer<typeof formSchema>
@@ -67,10 +70,15 @@ const resourceLinks = [
 export function ContactSection() {
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { fullName: "", workEmail: "", company: "", message: "" },
+    defaultValues: { fullName: "", workEmail: "", company: "", message: "", company_url: "" },
   })
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState("")
+  // Anti-spam: form render time + (optional) Turnstile token. The honeypot is
+  // registered with the form below and read from values.company_url.
+  const [formLoadedAt] = useState(() => Date.now())
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   async function onSubmit(values: ContactFormValues) {
     setSubmitError("")
@@ -83,6 +91,9 @@ export function ContactSection() {
           email: values.workEmail,
           company: values.company,
           message: values.message,
+          company_url: values.company_url || "",
+          formLoadedAt,
+          turnstileToken,
         }),
       })
       if (!res.ok) {
@@ -91,6 +102,7 @@ export function ContactSection() {
       }
       setSubmitted(true)
       form.reset()
+      setTurnstileReset((k) => k + 1)
     } catch (err) {
       setSubmitError(
         err instanceof Error
@@ -218,6 +230,18 @@ export function ContactSection() {
                   <FieldError errors={[form.formState.errors.message]} />
                 )}
               </Field>
+
+              {/* Honeypot: hidden from real users, bots auto-fill it. */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+                {...form.register("company_url")}
+              />
+
+              <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
 
               <Button
                 type="submit"

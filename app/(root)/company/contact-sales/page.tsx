@@ -4,6 +4,7 @@ import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
+import Turnstile from "@/components/Turnstile"
 import { Mail, Clock, ArrowRight, CheckCircle2 } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
@@ -20,6 +21,8 @@ const formSchema = z.object({
   role: z.string().optional(),
   projectDescription: z.string().min(10, "Project description is required."),
   projectRequirements: z.string().min(10, "Project requirements are required."),
+  // Honeypot: real users never see or fill this; bots do.
+  company_url: z.string().optional(),
 })
 
 type ContactSalesFormValues = z.infer<typeof formSchema>
@@ -35,11 +38,17 @@ export default function ContactSalesPage() {
       role: "",
       projectDescription: "",
       projectRequirements: "",
+      company_url: "",
     },
   })
 
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState("")
+  // Anti-spam: form render time + (optional) Turnstile token. The honeypot is
+  // registered with the form below and read from values.company_url.
+  const [formLoadedAt] = useState(() => Date.now())
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   async function onSubmit(values: ContactSalesFormValues) {
     setSubmitError("")
@@ -55,6 +64,9 @@ export default function ContactSalesPage() {
           role: values.role,
           projectDescription: values.projectDescription,
           projectRequirement: values.projectRequirements,
+          company_url: values.company_url || "",
+          formLoadedAt,
+          turnstileToken,
         }),
       })
       if (!res.ok) {
@@ -63,6 +75,7 @@ export default function ContactSalesPage() {
       }
       setSubmitted(true)
       form.reset()
+      setTurnstileReset((k) => k + 1)
     } catch (err) {
       setSubmitError(
         err instanceof Error
@@ -240,6 +253,20 @@ export default function ContactSalesPage() {
                   <FieldError errors={[form.formState.errors.projectRequirements]} />
                 )}
               </Field>
+
+              {/* Honeypot: hidden from real users, bots auto-fill it. */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+                {...form.register("company_url")}
+              />
+
+              <div className="pt-4">
+                <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} />
+              </div>
 
               <div className="flex items-center justify-between pt-6 mt-8">
                 <p className="text-[11px] text-muted-foreground">
